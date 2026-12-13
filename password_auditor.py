@@ -3,7 +3,7 @@
 
 import argparse
 import math
-import random
+import secrets
 import string
 import re
 
@@ -89,7 +89,7 @@ class PasswordAuditor:
     
     def generate_password(self, length=16):
         chars = string.ascii_letters + string.digits + string.punctuation
-        return ''.join(random.choice(chars) for _ in range(length))
+        return ''.join(secrets.choice(chars) for _ in range(length))
     
     def print_analysis(self, results):
         print(f"\n{Fore.YELLOW}{'='*60}{Style.RESET_ALL}")
